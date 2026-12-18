@@ -137,6 +137,8 @@ max-width:1080px;margin:0 auto;padding:0 18px;box-sizing:border-box;font-family:
 <a class="ltb-a" href="/life-calc/salary-2027/">2027 실수령액</a>
 <a class="ltb-a" href="/life-calc/pay/">시급제 실수령</a>
 <a class="ltb-a" href="/life-calc/severance/">퇴직금</a>
+<a class="ltb-a" href="/insurance-reconcile/">4대보험 대사</a>
+<a class="ltb-a" href="/exempt-biz-status-check/">면세사업장현황</a>
 <a class="ltb-a ltb-hub" href="/life-calc/">생활계산기 허브 →</a>
 </div>
 </div>
@@ -210,7 +212,7 @@ max-width:1080px;margin:0 auto;padding:0 18px;box-sizing:border-box;font-family:
 
       <div id="runBar" class="runbar">
         <button id="btnRun" class="btn primary" type="button">3자 대조 실행</button>
-        <span id="runStatus" class="small dim">자료를 불러오면 자동으로 대조합니다.</span>
+        <span id="runStatus" class="small dim" role="status" aria-live="polite">자료를 불러오면 자동으로 대조합니다.</span>
       </div>
       <div id="globalWarn" class="warnbox"></div>
 
@@ -289,6 +291,7 @@ max-width:1080px;margin:0 auto;padding:0 18px;box-sizing:border-box;font-family:
               <option value="taxable" selected>과세 급여 — 비과세 제외 (간이지급명세서(근로소득) 서식의 '급여 등')</option>
               <option value="gross">비과세 포함 (연간 지급명세서·사내 양식)</option>
             </select>
+            <p class="hint">홈택스 간이지급명세서(근로소득)의 ‘급여 등’ 칸이 과세 급여입니다. 연간 지급명세서·급여 프로그램 내보내기처럼 비과세가 들어간 ‘급여’를 쓰는 자료면 ‘비과세 포함’을 고르세요.</p>
           </div>
           <div class="pastewrap hidden" id="pastewrap-stmt">
             <textarea class="pastebox" id="paste-stmt" rows="5" spellcheck="false" placeholder="지급월	사번	성명	소득구분	지급액	비과세	과세표준	소득세	지방소득세&#10;2026-10	E001	김누리	상용	4200000	400000	3800000	85000	8500"></textarea>
@@ -311,6 +314,7 @@ max-width:1080px;margin:0 auto;padding:0 18px;box-sizing:border-box;font-family:
         <div>
           <h2>2 · 3자 대조 결과</h2>
           <p class="small dim" id="scopeLine"></p>
+          <p class="trustline" id="trustLine">100% 브라우저 로컬 처리(서버 전송 0건) · 기준일 2026-12-19 법령 반영 · 참고 추정치이며 신고 대행·세무 자문이 아닙니다 — 최종 확인은 홈택스·관할 세무서</p>
         </div>
         <div class="btns">
           <button id="btnPrint" class="btn primary small" type="button">인쇄 / PDF 저장</button>
@@ -319,6 +323,7 @@ max-width:1080px;margin:0 auto;padding:0 18px;box-sizing:border-box;font-family:
           <button id="btnCsvPenalties" class="btn small" type="button">가산세 CSV</button>
         </div>
       </div>
+      <p class="diagline" id="diagLine" aria-live="polite"></p>
       <div id="tiles" class="tiles"></div>
       <div id="summaryBody"></div>
       <h3>전체 합계</h3>

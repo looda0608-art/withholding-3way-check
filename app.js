@@ -260,6 +260,7 @@
     }
     (state.result && state.result.warnings || []).forEach(function (w) { if (w.indexOf('자료가 없습니다') < 0) gw.appendChild(el('div', 'warn info', w)); });
     renderAll();
+    renderDiag();
     var stat = $('runStatus');
     if (state.result && state.result.tiles) {
       stat.textContent = '대조 완료 — 불일치 ' + state.result.tiles.findings + '건(높음 ' + state.result.tiles.high + ') · ' + (state.result.meta.scope.join(', ') || '');
@@ -271,6 +272,18 @@
   /* ────────────────── 렌더: 결과 ────────────────── */
   function renderAll() {
     renderTiles(); renderSummary(); renderFindings(); renderDeadlines(); renderSticky();
+  }
+  function renderDiag() {
+    var el0 = $('diagLine'); if (!el0) return;
+    clear(el0);
+    var res = state.result;
+    if (!res || !res.tiles) return;
+    var t = res.tiles;
+    if (!res.findings.length) { el0.appendChild(el('span', null, '한 줄 진단: ' + '세 자료 합계가 모두 맞고 개별 불일치도 발견되지 않았습니다.')); return; }
+    var order = { high: 0, mid: 1, info: 2 };
+    var top = res.findings.slice().sort(function (x, y) { return order[x.severity] - order[y.severity]; })[0];
+    el0.appendChild(el('b', null, '한 줄 진단: '));
+    el0.appendChild(el('span', null, '불일치 ' + t.findings + '건(높음 ' + t.high + ' · 보통 ' + t.mid + ' · 참고 ' + t.info + ') — 먼저 볼 것: ' + top.title + (top.name ? ' (' + maskName(top.name) + (top.empId ? ' · ' + top.empId : '') + ')' : '') + '. ' + (t.confirmedPenalty ? '기한 지난 가산세 추정 ' + won(t.confirmedPenalty) + '.' : '') + (t.potentialPenalty ? ' 기한 전 최대 ' + won(t.potentialPenalty) + '.' : '')));
   }
   function tierPill(status) {
     if (status === 'match') return el('span', 'pill ok', '합계 일치');
@@ -603,6 +616,8 @@
       fi.addEventListener('change', function (e) { handleFiles(src, e.target.files); e.target.value = ''; });
       var dz = D.querySelector('.dropzone[data-src="' + src + '"]');
       if (dz) {
+        dz.tabIndex = 0; dz.setAttribute('role', 'button');
+        dz.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fi.click(); } });
         dz.addEventListener('click', function () { fi.click(); });
         ['dragenter', 'dragover'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.add('over'); }); });
         ['dragleave', 'drop'].forEach(function (ev) { dz.addEventListener(ev, function (e) { e.preventDefault(); dz.classList.remove('over'); }); });
